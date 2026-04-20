@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青梨派·上海工程技术大学数字思政平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.staticfile.net/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#b91c1c', // Red-700 for political theme
+                        secondary: '#fca5a5', // Red-300
+                        dark: '#1f2937',
+                        light: '#f3f4f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Card hover effects */
+        .course-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Loading spinner */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #b91c1c;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Tab button styles - desktop nav */
+        .tab-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            position: relative;
+        }
+        .tab-btn.active {
+            color: #fca5a5;
+            border-bottom: 3px solid #fca5a5;
+            font-weight: 600;
+        }
+        
+        /* Tab content animation */
+        .tab-content {
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile sticky tab bar */
+        #mobile-tab-bar {
+            display: none;
+        }
+        @media (max-width: 767px) {
+            #mobile-tab-bar {
+                display: flex;
+                position: sticky;
+                top: 64px; /* height of nav */
+                z-index: 40;
+                background: #fff;
+                border-bottom: 1px solid #e5e7eb;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            }
+        }
+        .mobile-tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 4px 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            border-bottom: 3px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .mobile-tab-item i {
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+        .mobile-tab-item.active {
+            color: #b91c1c;
+            border-bottom-color: #b91c1c;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans leading-normal tracking-normal flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold tracking-tight">青梨派</h1>
+                            <p class="text-xs text-red-200">上海工程技术大学数字思政平台</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8" id="nav-links">
+                        <!-- Nav links will be injected by JS based on enabled modules -->
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-red-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3" id="mobile-nav-links">
+                <!-- Mobile links injected by JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Tab Bar (手机端页面切换，直接展示，替代汉堡菜单) -->
+    <div id="mobile-tab-bar">
+        <!-- Tab items injected by JS -->
+    </div>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-red-800 to-red-600 text-white py-12 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4" id="banner-title">立德树人 · 筑梦未来</h1>
+            <p class="text-xl md:text-2xl text-red-100 mb-8" id="banner-desc">汇聚优质资源，打造沉浸式思政学习体验</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        
+        <!-- Loading Indicator -->
+        <div id="loading-indicator" class="loader"></div>
+
+        <!-- Dynamic Content Container -->
+        <div id="content-container" class="space-y-16">
+            <!-- Modules will be injected here by JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <p class="text-lg font-semibold">青梨派</p>
+                <p class="text-sm text-gray-400 mt-1">上海工程技术大学数字思政平台</p>
+                <p class="text-xs text-gray-500 mt-1">&copy; 2026 All Rights Reserved.</p>
+            </div>
+            <div class="flex space-x-6">
+                <!-- <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-brands fa-weixin text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fa-solid fa-envelope text-xl"></i></a> -->
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <script>
+        /**
+         * CONFIGURATION DATA
+         * 
+         * Instructions for non-technical staff:
+         * 1. To update content, modify the JSON object below.
+         * 2. Set "enabled": false to hide a module or item.
+         * 3. Ensure all quotes and brackets match correctly.
+         */
+        const platformConfig = {
+            "modules": [
+                {
+                    "id": "learning-school",
+                    "title": "学习派",
+                    "icon": "fa-book-open",
+                    "enabled": true,
+                    "submodules": [
+                        {
+                            "id": "knowledge-graph",
+                            "title": "知识图谱",
+                            "description": "系统掌握核心理论体系，构建完整的知识框架。",
+                            "type": "course-list",
+                            "enabled": true,
+                            "items": [
+                                {
+                                    "title": "习近平新时代中国特色社会主义思想概论",
+                                    "description": "着重讲授当代马克思主义中国化的思想体系，帮助学生系统掌握习近平新时代中国特色社会主义思想的基本原理、理论体系和深刻内涵。",
+                                    "link": "https://smartcourse.zhihuishu.com/course/knowledgeGraph/1734520931130413056?mapVersion=0",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "中国近现代史纲要",
+                                    "description": "通过对中国近现代史的系统学习，帮助学生了解国史、国情，深刻领会历史和人民的选择。",
+                                    "link": "https://smartcourse.zhihuishu.com/course/knowledgeGraph/1862038239163060224?mapVersion=0",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "思想道德与法治",
+                                    "description": "以人生选择——理想信念——精神状态——价值理念——道德觉悟——法治素养为基本主线，着重提升学生道德素质与法律素养。",
+                                    "link": "https://smartcourse.zhihuishu.com/course/knowledgeGraph/1859530162685743104?mapVersion=0",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "毛泽东思想和中国特色社会主义理论体系概论",
+                                    "description": "全面系统地了解毛泽东思想的基本内容、历史地位和实践意义，掌握中国特色社会主义理论体系的发展过程。",
+                                    "link": "https://smartcourse.zhihuishu.com/course/knowledgeGraph/1735212185535254528?mapVersion=0",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "马克思主义基本原理",
+                                    "description": "系统教育马克思主义基本理论，帮助学生全面理解马克思主义，正确把握人类社会发展的基本规律。",
+                                    "link": "https://smartcourse.zhihuishu.com/course/knowledgeGraph/1734811575249932288?mapVersion=0",
+                                    "enabled": true
+                                }
+                            ]
+                        },
+                        {
+                            "id": "smart-courses",
+                            "title": "智慧课程",
+                            "description": "结合办学定位和特点，打造的品牌特色课程。",
+                            "type": "course-list",
+                            "enabled": true,
+                            "items": [
+                                {
+                                    "title": "交通中国",
+                                    "description": "通过丝绸之路与一带一路为纵线、技术与文化交流为横线的交互呈现，展现中国现代交通技术发展的历程。",
+                                    "link": "https://coursehome.zhihuishu.com/courseHome/1000006901/417214/25#onlineCourse",
+                                    "enabled": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "practice-school",
+                    "title": "实践派",
+                    "icon": "fa-video",
+                    "enabled": true,
+                    "submodules": [
+                        {
+                            "id": "micro-videos",
+                            "title": "微视频",
+                            "description": "生动鲜活的实践案例，展现新时代青年的责任与担当。",
+                            "type": "video-grid",
+                            "enabled": true,
+                            "items": [
+                                { "title": "伟大的事-我与党的故事", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560624", "enabled": true },
+                                { "title": "溯信仰之源", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560619", "enabled": true },
+                                { "title": "国歌从这里唱响", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560618", "enabled": true },
+                                { "title": "交通强国 轨道先行", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560616", "enabled": true },
+                                { "title": "凝聚青春力量，助力脱贫攻坚", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560261", "enabled": true },
+                                { "title": "传承", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560260", "enabled": true },
+                                { "title": "展作为、奋青春、喜迎二十大", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557988", "enabled": true },
+                                { "title": "山水画卷，大美乡村", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557985", "enabled": true },
+                                { "title": "制度「挺立」上海 青春焕发沪彩", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557984", "enabled": true },
+                                { "title": "喜迎二十大，一起向未来", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557961", "enabled": true },
+                                { "title": "协力守「沪」，「程」就未来", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557960", "enabled": true },
+                                { "title": "熊熊科普小课堂之以历史唯物主义看顾维钧的一生", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557959", "enabled": true },
+                                { "title": "时代各有不同 青春一脉相承", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557957", "enabled": true },
+                                { "title": "为乡村振兴添一抹青春底色", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557956", "enabled": true },
+                                { "title": "我们这十年", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557070", "enabled": true },
+                                { "title": "数字澎湃脉动 青年踏浪前行", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557047", "enabled": true },
+                                { "title": "数字「蝶变」青年有为，数字未来「后浪」担当", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557046", "enabled": true },
+                                { "title": "智能手机对中老年群体的影响", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557045", "enabled": true },
+                                { "title": "数字化出行，便捷你我他", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557044", "enabled": true },
+                                { "title": "共创未来：在数字时代中寻找机遇、应对挑战", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557043", "enabled": true },
+                                { "title": "校园数字生活小记", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557042", "enabled": true },
+                                { "title": "数字时代的知识产权：挑战与进路并存", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557041", "enabled": true },
+                                { "title": "咖啡与代码的交响曲：青年创新", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557040", "enabled": true },
+                                { "title": "扬帆数字时代 奔赴数字大海——从ChatGPT到Sora，青年何为？", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557038", "enabled": true },
+                                { "title": "青春飞扬", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557037", "enabled": true },
+                                { "title": "跨越时空的遇见", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557034", "enabled": true },
+                                { "title": "数字化浪潮中的文化创新与再生", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557033", "enabled": true },
+                                { "title": "数字赋能焕文化活力，劳动创新扬时代精神", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557032", "enabled": true },
+                                { "title": "数字化技术赋能文化传播与继承，为历史文化遗产插上「数字翅膀」", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557025", "enabled": true },
+                                { "title": "阿尔迦的秘密", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557021", "enabled": true },
+                                { "title": "解码新时代「乡村致富经」：数字经济赋能农", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557020", "enabled": true },
+                                { "title": "一念", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557018", "enabled": true },
+                                { "title": "你想活出怎样的人生", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557015", "enabled": true },
+                                { "title": "数字时代建设习近平文化思想最佳实践地——上海青年在行动", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557014", "enabled": true },
+                                { "title": "百年探索复兴路 青春接力新征程", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556990", "enabled": true },
+                                { "title": "青春逢盛世，筑梦新征程", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556982", "enabled": true },
+                                { "title": "穿越时空的对话", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556972", "enabled": true },
+                                { "title": "走进新时代.人民享小康", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556966", "enabled": true },
+                                { "title": "中国沐浴开放春风 青年怀揣奋斗激情", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556963", "enabled": true },
+                                { "title": "青春有我，共创未来", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556961", "enabled": true },
+                                { "title": "肩负青春使命 谱写时代华章", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556959", "enabled": true },
+                                { "title": "铁人精神听我讲", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556951", "enabled": true },
+                                { "title": "以「好青年」之名 赴「新时代」之约", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556524", "enabled": true },
+                                { "title": "向往蓝天 航空报国", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556520", "enabled": true },
+                                { "title": "创新驱动社会主义现代化建设的「上海实践」", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556467", "enabled": true },
+                                { "title": "乡村振兴新发展，青年相遇二十大", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556463", "enabled": true },
+                                { "title": "细观生活变化，感悟时代发展", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556445", "enabled": true },
+                                { "title": "学习百年党史，书写爱国篇章", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556402", "enabled": true },
+                                { "title": "新时代下的青年责任", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556388", "enabled": true },
+                                { "title": "时代脉脉相传 人才汇聚伟力", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556387", "enabled": true },
+                                { "title": "信息安全 我们一起守护", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556375", "enabled": true }
+                            ]
+                        },
+                        {
+                            "id": "digital-avatar",
+                            "title": "数字分身",
+                            "description": "体验前沿AI技术，与数字分身进行互动。",
+                            "type": "video-grid",
+                            "enabled": true,
+                            "items": [
+                                { "title": "绿水青山就是金山银山何以可能", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1688622", "enabled": true },
+                                { "title": "城市轨道交通学院典型案例", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1688929", "enabled": true },
+                                { "title": "数字分身作品 03", "category": "分类分类", "link": "", "enabled": true },
+                                { "title": "数字分身作品 04", "category": "分类分类", "link": "", "enabled": true },
+                                { "title": "数字分身作品 05", "category": "分类分类", "link": "", "enabled": true },
+                                { "title": "数字分身作品 06", "category": "分类分类", "link": "", "enabled": true },
+                                { "title": "数字分身作品 07", "category": "分类分类", "link": "", "enabled": true },
+                                { "title": "数字分身作品 08", "category": "分类分类", "link": "", "enabled": true },
+                                { "title": "数字分身作品 09", "category": "分类分类", "link": "", "enabled": true },
+                                { "title": "数字分身作品 10", "category": "分类分类", "link": "", "enabled": true },
+                                { "title": "数字分身作品 11", "category": "分类分类", "link": "", "enabled": true },
+                                { "title": "数字分身作品 12", "category": "分类分类", "link": "", "enabled": true }
+                            ]
+                        },
+                        {
+                            "id": "agent-plaza",
+                            "title": "综合智能体广场",
+                            "description": "探索各类智能助手，获取个性化服务。",
+                            "type": "custom-card",
+                            "enabled": true,
+                            "config": {
+                                "placeholder": true
+                            }
+                        }
+                    ]
+                },
+                {
+                    "id": "activity-school",
+                    "title": "活动派",
+                    "icon": "fa-users",
+                    "enabled": true,
+                    "submodules": [
+                        {
+                            "id": "virtual-counselor",
+                            "title": "虚拟辅导员",
+                            "description": "智能辅导系统，提供全天候的关怀与指导。",
+                            "type": "counselor-grid",
+                            "enabled": true,
+                            "items": [
+                                { 
+                                    "id": "chengzhi", 
+                                    "name": "程智", 
+                                    "title": "学业发展辅导员",
+                                    "description": "专注学业规划、课程答疑、考研升学指导。",
+                                    "color": "blue",
+                                    "icon": "fa-user-md",
+                                    "enabled": true, 
+                                    "link": "https://ai.yiban.cn/aiuis/login/?scId=118" 
+                                },
+                                { 
+                                    "id": "chengxue", 
+                                    "name": "程学", 
+                                    "title": "学生事务辅导员",
+                                    "description": "负责日常事务办理指引。",
+                                    "color": "green",
+                                    "icon": "fa-user-nurse",
+                                    "enabled": true, 
+                                    "link": "" 
+                                },
+                                { 
+                                    "id": "chengsi", 
+                                    "name": "程思", 
+                                    "title": "思想引领辅导员",
+                                    "description": "聚焦价值引领、党团建设。",
+                                    "color": "red",
+                                    "icon": "fa-user-shield",
+                                    "enabled": true, 
+                                    "link": "" 
+                                }
+                            ]
+                        },
+                        {
+                            "id": "virtual-assistant",
+                            "title": "虚拟思政助教",
+                            "description": "辅助教学，答疑解惑。",
+                            "type": "custom-card",
+                            "enabled": true,
+                            "config": {
+                                "placeholder": true
+                            }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // --- Core Application Logic ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initPlatform();
+        });
+
+        function initPlatform() {
+            const container = document.getElementById('content-container');
+            const navContainer = document.getElementById('nav-links');
+            const mobileNavContainer = document.getElementById('mobile-nav-links');
+            const mobileTabBar = document.getElementById('mobile-tab-bar');
+            const loader = document.getElementById('loading-indicator');
+
+            // Clear loading state
+            loader.style.display = 'none';
+
+            // Render Navigation
+            platformConfig.modules.forEach((module, index) => {
+                if (module.enabled) {
+                    // Desktop Nav
+                    const navLink = document.createElement('button');
+                    navLink.className = `tab-btn text-white hover:text-white px-3 py-2 text-lg transition-colors duration-200 h-full flex items-center ${index === 0 ? 'active' : ''}`;
+                    navLink.innerHTML = `<i class="fa-solid ${module.icon} mr-2"></i> ${module.title}`;
+                    navLink.onclick = (e) => {
+                        e.preventDefault();
+                        switchTab(module.id, navLink);
+                    };
+                    navContainer.appendChild(navLink);
+
+                    // Mobile Dropdown Nav (汉堡菜单，保留作备用)
+                    const mobileLink = document.createElement('button');
+                    mobileLink.className = `tab-btn text-white hover:bg-red-900 block px-3 py-2 rounded-md text-base font-medium w-full text-left ${index === 0 ? 'active' : ''}`;
+                    mobileLink.innerHTML = `<i class="fa-solid ${module.icon} mr-2"></i> ${module.title}`;
+                    mobileLink.onclick = (e) => {
+                        e.preventDefault();
+                        switchTab(module.id, mobileLink);
+                        toggleMobileMenu();
+                    };
+                    mobileNavContainer.appendChild(mobileLink);
+
+                    // Mobile Tab Bar Item（手机端顶部 Tab，直接可见）
+                    const tabItem = document.createElement('button');
+                    tabItem.className = `mobile-tab-item ${index === 0 ? 'active' : ''}`;
+                    tabItem.dataset.tabId = module.id;
+                    tabItem.innerHTML = `<i class="fa-solid ${module.icon}"></i><span>${module.title}</span>`;
+                    tabItem.onclick = () => {
+                        switchTab(module.id, null);
+                    };
+                    mobileTabBar.appendChild(tabItem);
+                }
+            });
+
+            // Render Main Content - Tab Style
+            let isFirstModule = true;
+            platformConfig.modules.forEach(module => {
+                if (!module.enabled) return;
+
+                const section = document.createElement('section');
+                section.id = module.id;
+                section.className = `tab-content ${isFirstModule ? 'block' : 'hidden'}`;
+                isFirstModule = false;
+
+                // Render Submodules
+                module.submodules.forEach((sub, index) => {
+                    if (!sub.enabled) return;
+
+                    const subSection = document.createElement('div');
+                    subSection.className = index === 0 ? 'mb-12' : 'mb-12';
+                    
+                    const subHeader = document.createElement('h3');
+                    subHeader.className = 'text-2xl font-semibold text-gray-700 mb-2 flex items-center';
+                    subHeader.innerHTML = `<span class="w-2 h-8 bg-red-500 mr-3 rounded-full"></span>${sub.title}`;
+                    subSection.appendChild(subHeader);
+
+                    const subDesc = document.createElement('p');
+                    subDesc.className = 'text-gray-600 mb-6 ml-5';
+                    subDesc.innerText = sub.description;
+                    subSection.appendChild(subDesc);
+
+                    // Content based on type
+                    const contentWrapper = document.createElement('div');
+                    
+                    if (sub.type === 'course-list') {
+                        contentWrapper.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ml-0 md:ml-5';
+                        sub.items.forEach(item => {
+                            if (item.enabled) {
+                                contentWrapper.appendChild(createCourseCard(item));
+                            }
+                        });
+                    } else if (sub.type === 'video-grid') {
+                        contentWrapper.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 ml-0 md:ml-5';
+                        sub.items.forEach(item => {
+                            if (item.enabled) {
+                                contentWrapper.appendChild(createVideoCard(item));
+                            }
+                        });
+                    } else if (sub.type === 'module-grid') {
+                        contentWrapper.className = 'grid grid-cols-1 md:grid-cols-3 gap-6 ml-0 md:ml-5';
+                        const activeItems = sub.items.filter(i => i.enabled);
+                        if (activeItems.length > 0) {
+                            activeItems.forEach(item => {
+                                contentWrapper.appendChild(createModuleCard(item));
+                            });
+                        } else {
+                            contentWrapper.appendChild(createEmptyState("暂无启用的功能模块"));
+                        }
+                    } else if (sub.type === 'counselor-grid') {
+                        contentWrapper.className = 'grid grid-cols-1 md:grid-cols-3 gap-8 ml-0 md:ml-5';
+                        const activeItems = sub.items.filter(i => i.enabled);
+                        if (activeItems.length > 0) {
+                            activeItems.forEach(item => {
+                                contentWrapper.appendChild(createCounselorCard(item));
+                            });
+                        } else {
+                            contentWrapper.appendChild(createEmptyState("暂无启用的虚拟辅导员"));
+                        }
+                    } else if (sub.type === 'custom-card') {
+                        contentWrapper.className = 'ml-0 md:ml-5';
+                        contentWrapper.appendChild(createPlaceholderCard(sub.title));
+                    }
+
+                    subSection.appendChild(contentWrapper);
+                    section.appendChild(subSection);
+                });
+
+                container.appendChild(section);
+            });
+        }
+
+        // --- Component Generators ---
+
+        function createCourseCard(item) {
+            const card = document.createElement('div');
+            card.className = 'course-card bg-white rounded-lg shadow border border-gray-100 overflow-hidden flex flex-col h-full';
+            
+            // Using a colored div instead of an image since no image source provided
+            const visual = document.createElement('div');
+            visual.className = 'h-40 bg-gradient-to-br from-red-100 to-red-50 flex items-center justify-center text-primary';
+            visual.innerHTML = '<i class="fa-solid fa-book text-4xl opacity-50"></i>';
+            
+            const body = document.createElement('div');
+            body.className = 'p-6 flex-grow flex flex-col';
+            
+            const title = document.createElement('h4');
+            title.className = 'text-lg font-bold text-gray-800 mb-2 line-clamp-2';
+            title.innerText = item.title;
+            
+            const desc = document.createElement('p');
+            desc.className = 'text-gray-600 text-sm mb-4 line-clamp-3 flex-grow';
+            desc.innerText = item.description;
+            
+            const action = document.createElement('div');
+            action.className = 'mt-auto pt-4 border-t border-gray-100';
+            const link = document.createElement('a');
+            link.href = item.link;
+            link.target = '_blank';
+            link.className = 'inline-flex items-center text-primary font-semibold hover:text-red-800 transition';
+            link.innerHTML = '开始学习 <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>';
+            
+            action.appendChild(link);
+            body.appendChild(title);
+            body.appendChild(desc);
+            body.appendChild(action);
+            
+            card.appendChild(visual);
+            card.appendChild(body);
+            return card;
+        }
+
+        function createVideoCard(item) {
+            const card = document.createElement('a');
+            card.href = item.link;
+            card.target = '_blank';
+            card.className = 'course-card block bg-white rounded-lg shadow border border-gray-100 p-4 hover:border-red-300 transition group';
+            
+            const iconContainer = document.createElement('div');
+            iconContainer.className = 'w-10 h-10 rounded-full bg-red-50 text-primary flex items-center justify-center mb-3 group-hover:bg-primary group-hover:text-white transition';
+            iconContainer.innerHTML = '<i class="fa-solid fa-play"></i>';
+            
+            const title = document.createElement('h4');
+            title.className = 'text-sm font-bold text-gray-800 mb-1 line-clamp-2 leading-tight';
+            title.innerText = item.title;
+            
+            const category = document.createElement('span');
+            category.className = 'text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded';
+            category.innerText = item.category;
+            
+            card.appendChild(iconContainer);
+            card.appendChild(title);
+            card.appendChild(category);
+            return card;
+        }
+
+        function createModuleCard(item) {
+            const card = document.createElement('a');
+            card.href = item.link;
+            card.target = '_blank';
+            card.className = 'course-card block bg-white rounded-lg shadow border border-gray-100 p-6 text-center hover:border-red-300 transition';
+            
+            const icon = document.createElement('div');
+            icon.className = 'text-4xl text-primary mb-4';
+            icon.innerHTML = '<i class="fa-solid fa-robot"></i>';
+            
+            const name = document.createElement('h4');
+            name.className = 'text-lg font-bold text-gray-800';
+            name.innerText = item.name;
+            
+            card.appendChild(icon);
+            card.appendChild(name);
+            return card;
+        }
+
+        function createCounselorCard(item) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 relative group flex flex-col';
+            
+            // 颜色配置
+            const colorMap = {
+                blue: { from: 'from-blue-400', to: 'to-indigo-600', text: 'text-blue-600', bg: 'bg-blue-50', hover: 'hover:bg-blue-600' },
+                green: { from: 'from-green-400', to: 'to-teal-600', text: 'text-green-600', bg: 'bg-green-50', hover: 'hover:bg-green-600' },
+                red: { from: 'from-red-400', to: 'to-orange-500', text: 'text-red-500', bg: 'bg-red-50', hover: 'hover:bg-red-500' }
+            };
+            const colors = colorMap[item.color] || colorMap.blue;
+            
+            card.innerHTML = `
+                <div class="h-48 bg-gradient-to-br ${colors.from} ${colors.to} relative overflow-hidden flex-shrink-0">
+                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-4 text-center">
+                        <div class="w-32 h-32 bg-white rounded-full border-4 border-white shadow-lg flex items-center justify-center overflow-hidden">
+                            <i class="fas ${item.icon} text-6xl ${colors.text} mt-4"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="pt-16 pb-6 px-6 text-center flex-grow flex flex-col">
+                    <h5 class="text-2xl font-bold text-gray-800 mb-1">${item.name}</h5>
+                    <p class="text-sm ${colors.text} font-medium mb-4">${item.title}</p>
+                    <p class="text-gray-500 text-sm mb-6 flex-grow">${item.description}</p>
+                    <button class="counselor-btn w-full ${colors.bg} ${colors.hover} hover:text-white ${colors.text} font-semibold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center shadow-sm">
+                        <i class="fas fa-comment-dots mr-2"></i> 开启咨询对话
+                    </button>
+                </div>
+            `;
+            
+            // 绑定点击事件
+            const btn = card.querySelector('.counselor-btn');
+            btn.addEventListener('click', () => {
+                if (item.link && item.link.trim() !== '') {
+                    window.open(item.link, '_blank');
+                } else {
+                    showToast('链接配置中，敬请期待', 'info');
+                }
+            });
+            
+            return card;
+        }
+
+        function createPlaceholderCard(title) {
+            const card = document.createElement('div');
+            card.className = 'bg-gray-100 rounded-lg p-8 text-center border-2 border-dashed border-gray-300';
+            card.innerHTML = `
+                <i class="fa-solid fa-pen-to-square text-4xl text-gray-400 mb-4"></i>
+                <h4 class="text-xl font-bold text-gray-600 mb-2">${title} - 配置待完善</h4>
+                <p class="text-gray-500">敬请期待</p>
+            `;
+            return card;
+        }
+
+        function createEmptyState(message) {
+            const div = document.createElement('div');
+            div.className = 'col-span-full py-8 text-center text-gray-500 bg-white rounded-lg border border-gray-100';
+            div.innerText = message;
+            return div;
+        }
+
+        // --- Tab Switching ---
+
+        const bannerTitles = {
+            'learning-school': '理论教学与知识体系的数字化构建',
+            'practice-school': '学生实践成果的数字化展示与创新应用',
+            'activity-school': '智能化服务与师生互动的全新体验'
+        };
+
+        const bannerDescs = {
+            'learning-school': '依托人工智能与大数据技术，打造沉浸式、交互式的新时代高校思政教育新阵地。',
+            'practice-school': '鼓励学子用数字镜头记录时代，用AI分身讲述信仰，激发青春创新力量。',
+            'activity-school': '您的全天候数字导师，随时随地解答学业困惑，指引人生方向。'
+        };
+
+        function switchTab(tabId, btnElement) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            // Show target content
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) {
+                targetContent.classList.remove('hidden');
+                targetContent.classList.add('block');
+            }
+
+            // Update active state for desktop tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+
+            // Update active state for mobile tab bar
+            const mobileTabItems = document.querySelectorAll('.mobile-tab-item');
+            mobileTabItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.tabId === tabId) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Update banner text
+            const bannerTitle = document.getElementById('banner-title');
+            const bannerDesc = document.getElementById('banner-desc');
+            if (bannerTitle && bannerTitles[tabId]) {
+                bannerTitle.textContent = bannerTitles[tabId];
+            }
+            if (bannerDesc && bannerDescs[tabId]) {
+                bannerDesc.textContent = bannerDescs[tabId];
+            }
+
+            // 手机端切换 tab 后滚动到内容顶部（tab bar 下方）
+            if (window.innerWidth < 768) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // --- Utilities ---
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 80; // Height of sticky header
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = element.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Toast notification helper
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = type === 'error' ? 'bg-red-600' : 'bg-gray-800';
+            
+            toast.className = `${colors} text-white px-6 py-3 rounded shadow-lg transform transition-all duration-300 translate-y-10 opacity-0 flex items-center`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-info mr-2"></i> ${message}`;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
