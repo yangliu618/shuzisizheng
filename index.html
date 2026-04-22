@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
     <link href="https://cdn.staticfile.net/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -29,17 +29,20 @@
         ::-webkit-scrollbar {
             width: 8px;
         }
+
         ::-webkit-scrollbar-track {
             background: #f1f1f1;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        
+
         /* Smooth scrolling */
         html {
             scroll-behavior: smooth;
@@ -49,6 +52,7 @@
         .course-card {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
+
         .course-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -64,9 +68,15 @@
             animation: spin 1s linear infinite;
             margin: 20px auto;
         }
+
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         /* Tab button styles - desktop nav */
@@ -76,36 +86,56 @@
             cursor: pointer;
             position: relative;
         }
+
         .tab-btn.active {
             color: #fca5a5;
             border-bottom: 3px solid #fca5a5;
             font-weight: 600;
         }
-        
+
         /* Tab content animation */
         .tab-content {
             animation: fadeIn 0.5s ease-out;
         }
+
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 视频卡片封面图加载失败时的回退背景 */
+        .img-fallback {
+            background: linear-gradient(135deg, #b91c1c, #ef4444);
+        }
+        .img-fallback img {
+            display: none;
         }
 
         /* Mobile sticky tab bar */
         #mobile-tab-bar {
             display: none;
         }
+
         @media (max-width: 767px) {
             #mobile-tab-bar {
                 display: flex;
                 position: sticky;
-                top: 64px; /* height of nav */
+                top: 64px;
+                /* height of nav */
                 z-index: 40;
                 background: #fff;
                 border-bottom: 1px solid #e5e7eb;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
             }
         }
+
         .mobile-tab-item {
             flex: 1;
             display: flex;
@@ -123,10 +153,12 @@
             transition: color 0.2s, border-color 0.2s;
             -webkit-tap-highlight-color: transparent;
         }
+
         .mobile-tab-item i {
             font-size: 18px;
             margin-bottom: 3px;
         }
+
         .mobile-tab-item.active {
             color: #b91c1c;
             border-bottom-color: #b91c1c;
@@ -134,6 +166,7 @@
         }
     </style>
 </head>
+
 <body class="bg-gray-50 text-gray-800 font-sans leading-normal tracking-normal flex flex-col min-h-screen">
 
     <!-- Navigation -->
@@ -158,7 +191,8 @@
                 </div>
                 <!-- Mobile menu button -->
                 <div class="-mr-2 flex md:hidden">
-                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                    <button type="button" onclick="toggleMobileMenu()"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
@@ -187,7 +221,7 @@
 
     <!-- Main Content -->
     <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
-        
+
         <!-- Loading Indicator -->
         <div id="loading-indicator" class="loader"></div>
 
@@ -284,6 +318,12 @@
                                     "description": "通过丝绸之路与一带一路为纵线、技术与文化交流为横线的交互呈现，展现中国现代交通技术发展的历程。",
                                     "link": "https://coursehome.zhihuishu.com/courseHome/1000006901/417214/25#onlineCourse",
                                     "enabled": true
+                                },
+                                {
+                                    "title": "交通中国的智慧课程",
+                                    "description": "交通中国AI课程，知识图谱协同构建。",
+                                    "link": "https://smartcourse.zhihuishu.com/course/smartEngine/1716722976507957248?mapVersion=1&tab=0",
+                                    "enabled": true
                                 }
                             ]
                         }
@@ -302,57 +342,346 @@
                             "type": "video-grid",
                             "enabled": true,
                             "items": [
-                                { "title": "伟大的事-我与党的故事", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560624", "enabled": true },
-                                { "title": "溯信仰之源", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560619", "enabled": true },
-                                { "title": "国歌从这里唱响", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560618", "enabled": true },
-                                { "title": "交通强国 轨道先行", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560616", "enabled": true },
-                                { "title": "凝聚青春力量，助力脱贫攻坚", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560261", "enabled": true },
-                                { "title": "传承", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1560260", "enabled": true },
-                                { "title": "展作为、奋青春、喜迎二十大", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557988", "enabled": true },
-                                { "title": "山水画卷，大美乡村", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557985", "enabled": true },
-                                { "title": "制度「挺立」上海 青春焕发沪彩", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557984", "enabled": true },
-                                { "title": "喜迎二十大，一起向未来", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557961", "enabled": true },
-                                { "title": "协力守「沪」，「程」就未来", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557960", "enabled": true },
-                                { "title": "熊熊科普小课堂之以历史唯物主义看顾维钧的一生", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557959", "enabled": true },
-                                { "title": "时代各有不同 青春一脉相承", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557957", "enabled": true },
-                                { "title": "为乡村振兴添一抹青春底色", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557956", "enabled": true },
-                                { "title": "我们这十年", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557070", "enabled": true },
-                                { "title": "数字澎湃脉动 青年踏浪前行", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557047", "enabled": true },
-                                { "title": "数字「蝶变」青年有为，数字未来「后浪」担当", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557046", "enabled": true },
-                                { "title": "智能手机对中老年群体的影响", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557045", "enabled": true },
-                                { "title": "数字化出行，便捷你我他", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557044", "enabled": true },
-                                { "title": "共创未来：在数字时代中寻找机遇、应对挑战", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557043", "enabled": true },
-                                { "title": "校园数字生活小记", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557042", "enabled": true },
-                                { "title": "数字时代的知识产权：挑战与进路并存", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557041", "enabled": true },
-                                { "title": "咖啡与代码的交响曲：青年创新", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557040", "enabled": true },
-                                { "title": "扬帆数字时代 奔赴数字大海——从ChatGPT到Sora，青年何为？", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557038", "enabled": true },
-                                { "title": "青春飞扬", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557037", "enabled": true },
-                                { "title": "跨越时空的遇见", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557034", "enabled": true },
-                                { "title": "数字化浪潮中的文化创新与再生", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557033", "enabled": true },
-                                { "title": "数字赋能焕文化活力，劳动创新扬时代精神", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557032", "enabled": true },
-                                { "title": "数字化技术赋能文化传播与继承，为历史文化遗产插上「数字翅膀」", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557025", "enabled": true },
-                                { "title": "阿尔迦的秘密", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557021", "enabled": true },
-                                { "title": "解码新时代「乡村致富经」：数字经济赋能农", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557020", "enabled": true },
-                                { "title": "一念", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557018", "enabled": true },
-                                { "title": "你想活出怎样的人生", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557015", "enabled": true },
-                                { "title": "数字时代建设习近平文化思想最佳实践地——上海青年在行动", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1557014", "enabled": true },
-                                { "title": "百年探索复兴路 青春接力新征程", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556990", "enabled": true },
-                                { "title": "青春逢盛世，筑梦新征程", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556982", "enabled": true },
-                                { "title": "穿越时空的对话", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556972", "enabled": true },
-                                { "title": "走进新时代.人民享小康", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556966", "enabled": true },
-                                { "title": "中国沐浴开放春风 青年怀揣奋斗激情", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556963", "enabled": true },
-                                { "title": "青春有我，共创未来", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556961", "enabled": true },
-                                { "title": "肩负青春使命 谱写时代华章", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556959", "enabled": true },
-                                { "title": "铁人精神听我讲", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556951", "enabled": true },
-                                { "title": "以「好青年」之名 赴「新时代」之约", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556524", "enabled": true },
-                                { "title": "向往蓝天 航空报国", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556520", "enabled": true },
-                                { "title": "创新驱动社会主义现代化建设的「上海实践」", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556467", "enabled": true },
-                                { "title": "乡村振兴新发展，青年相遇二十大", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556463", "enabled": true },
-                                { "title": "细观生活变化，感悟时代发展", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556445", "enabled": true },
-                                { "title": "学习百年党史，书写爱国篇章", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556402", "enabled": true },
-                                { "title": "新时代下的青年责任", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556388", "enabled": true },
-                                { "title": "时代脉脉相传 人才汇聚伟力", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556387", "enabled": true },
-                                { "title": "信息安全 我们一起守护", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1556375", "enabled": true }
+                                {
+                                    "title": "伟大的事-我与党的故事",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1560624",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/705528175ba341a3b451b48fa92261d8.jpg"
+                                },
+                                {
+                                    "title": "溯信仰之源",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1560619",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/7471fc2ba034448898b127094332a132.jpg"
+                                },
+                                {
+                                    "title": "国歌从这里唱响",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1560618",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/6f9f578575c64bb0a62f4d054c776157.jpg"
+                                },
+                                {
+                                    "title": "交通强国 轨道先行",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1560616",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/0f42f15b899d4f14bb34082e5930d9b0.jpg"
+                                },
+                                {
+                                    "title": "凝聚青春力量，助力脱贫攻坚",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1560261",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/e0255180511f490ebc68e239eceb79b1.jpg"
+                                },
+                                {
+                                    "title": "传承",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1560260",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/009cb70757ac4bd4ab31f8f84dc61a09.jpg"
+                                },
+                                {
+                                    "title": "展作为、奋青春、喜迎二十大",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557988",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/fb03da5e776643f09e746cffae5fa6e7.jpg"
+                                },
+                                {
+                                    "title": "山水画卷，大美乡村",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557985",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/bf9fc72727da4b03bc1ad2afe135adad.jpg"
+                                },
+                                {
+                                    "title": "制度「挺立」上海 青春焕发沪彩",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557984",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/10ef4a9a14474809bea54ffe774e5e6d.jpg"
+                                },
+                                {
+                                    "title": "喜迎二十大，一起向未来",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557961",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/efc36a02e0ac49f999bf75771f73dd84.jpg"
+                                },
+                                {
+                                    "title": "协力守「沪」，「程」就未来",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557960",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/74540d18b81c4ad09a70e86fa7e0cf2e.jpg"
+                                },
+                                {
+                                    "title": "熊熊科普小课堂之以历史唯物主义看顾维钧的一生",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557959",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/65696ff92c5d46d391fbc63041821dd4.jpg"
+                                },
+                                {
+                                    "title": "时代各有不同 青春一脉相承",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557957",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/7f6fe2e3217a47d3ada2bd1034c99eb8.jpg"
+                                },
+                                {
+                                    "title": "为乡村振兴添一抹青春底色",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557956",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/776d373126bd4d3b8abb7ccbe76446fa.jpg"
+                                },
+                                {
+                                    "title": "我们这十年",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557070",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/67117467bee44c94ab78beb333c32a54.jpg"
+                                },
+                                {
+                                    "title": "数字澎湃脉动 青年踏浪前行",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557047",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/160ae006ea2449d090ed3227f78bd7ed.jpg"
+                                },
+                                {
+                                    "title": "数字「蝶变」青年有为，数字未来「后浪」担当",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557046",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/a85687dc3bb446edb75c1940bd0ce2a1.jpg"
+                                },
+                                {
+                                    "title": "智能手机对中老年群体的影响",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557045",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/c8d839c600ef4f2080621efd2939bca4.jpg"
+                                },
+                                {
+                                    "title": "数字化出行，便捷你我他",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557044",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/e692fa542ff1426598ae238dec436c9a.jpg"
+                                },
+                                {
+                                    "title": "共创未来：在数字时代中寻找机遇、应对挑战",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557043",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/791d81d75138482dbb4f87e3a29c6bb2.jpg"
+                                },
+                                {
+                                    "title": "校园数字生活小记",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557042",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/cfb81bdf912f490988b872afc31596d0.jpg"
+                                },
+                                {
+                                    "title": "数字时代的知识产权：挑战与进路并存",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557041",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/04354b7d27c34569822e169fb8ff29b3.jpg"
+                                },
+                                {
+                                    "title": "咖啡与代码的交响曲：青年创新",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557040",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/ef2802d47da34264a046c2bbd6463893.jpg"
+                                },
+                                {
+                                    "title": "扬帆数字时代 奔赴数字大海——从ChatGPT到Sora，青年何为？",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557038",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/dbd09992ebd542d58701dbff854451f7.jpg"
+                                },
+                                {
+                                    "title": "青春飞扬",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557037",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/d5432db511674c6cbd49631e8aa3595d.jpg"
+                                },
+                                {
+                                    "title": "跨越时空的遇见",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557034",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/08f8feb15aac459abbde28b61a696c26.jpg"
+                                },
+                                {
+                                    "title": "数字化浪潮中的文化创新与再生",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557033",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/eddf53db5b4f4c39ae45a502f6f77cf6.jpg"
+                                },
+                                {
+                                    "title": "数字赋能焕文化活力，劳动创新扬时代精神",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557032",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/b6d93019124f47b2b898b8aa040723de.jpg"
+                                },
+                                {
+                                    "title": "数字化技术赋能文化传播与继承，为历史文化遗产插上「数字翅膀」",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557025",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/11d59ac9bf694f04b3df621a116ca31e.jpg"
+                                },
+                                {
+                                    "title": "阿尔迦的秘密",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557021",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/11af2562307a478d89107becccf2f54c.jpg"
+                                },
+                                {
+                                    "title": "解码新时代「乡村致富经」：数字经济赋能农",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557020",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/0b2d5a59707441a587be92a16942c2ff.jpg"
+                                },
+                                {
+                                    "title": "一念",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557018",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/61a9260f73204c1399cb8eb72b5dcf83.jpg"
+                                },
+                                {
+                                    "title": "你想活出怎样的人生",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557015",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/da3f9c0202884c7a81ba22cbf4b20241.jpg"
+                                },
+                                {
+                                    "title": "数字时代建设习近平文化思想最佳实践地——上海青年在行动",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1557014",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/120d0cda8b494df9934461452a7f2d7c.jpg"
+                                },
+                                {
+                                    "title": "百年探索复兴路 青春接力新征程",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556990",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "青春逢盛世，筑梦新征程",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556982",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "穿越时空的对话",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556972",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "走进新时代.人民享小康",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556966",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "中国沐浴开放春风 青年怀揣奋斗激情",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556963",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "青春有我，共创未来",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556961",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "肩负青春使命 谱写时代华章",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556959",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "铁人精神听我讲",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556951",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "以「好青年」之名 赴「新时代」之约",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556524",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "向往蓝天 航空报国",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556520",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "创新驱动社会主义现代化建设的「上海实践」",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556467",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "乡村振兴新发展，青年相遇二十大",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556463",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "细观生活变化，感悟时代发展",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556445",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "学习百年党史，书写爱国篇章",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556402",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "新时代下的青年责任",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556388",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "时代脉脉相传 人才汇聚伟力",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556387",
+                                    "enabled": "TRUE"
+                                },
+                                {
+                                    "title": "信息安全 我们一起守护",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1556375",
+                                    "enabled": "TRUE"
+                                }
                             ]
                         },
                         {
@@ -362,18 +691,162 @@
                             "type": "video-grid",
                             "enabled": true,
                             "items": [
-                                { "title": "绿水青山就是金山银山何以可能", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1688622", "enabled": true },
-                                { "title": "城市轨道交通学院典型案例", "category": "习近平新时代中国特色社会主义思想概论", "link": "https://www.yooc.me//group/9816266/course/1688929", "enabled": true },
-                                { "title": "数字分身作品 03", "category": "分类分类", "link": "", "enabled": true },
-                                { "title": "数字分身作品 04", "category": "分类分类", "link": "", "enabled": true },
-                                { "title": "数字分身作品 05", "category": "分类分类", "link": "", "enabled": true },
-                                { "title": "数字分身作品 06", "category": "分类分类", "link": "", "enabled": true },
-                                { "title": "数字分身作品 07", "category": "分类分类", "link": "", "enabled": true },
-                                { "title": "数字分身作品 08", "category": "分类分类", "link": "", "enabled": true },
-                                { "title": "数字分身作品 09", "category": "分类分类", "link": "", "enabled": true },
-                                { "title": "数字分身作品 10", "category": "分类分类", "link": "", "enabled": true },
-                                { "title": "数字分身作品 11", "category": "分类分类", "link": "", "enabled": true },
-                                { "title": "数字分身作品 12", "category": "分类分类", "link": "", "enabled": true }
+                                {
+                                    "title": "绿水青山就是金山银山何以可能",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1688622",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/fc65080857294b30bb50b2d462b663b1.jpg"
+                                },
+                                {
+                                    "title": "城市轨道交通学院典型案例",
+                                    "category": "习近平新时代中国特色社会主义思想概论",
+                                    "link": "https://www.yooc.me//group/9816266/course/1688929",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/f1df69ca58824caaabac381f815a6b3b.jpg"
+                                },
+                                {
+                                    "title": "在钢铁熔炉凝聚精神力量",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/e7b24d0574e24803b724ab42977033c4.jpg"
+                                },
+                                {
+                                    "title": "上海工程技术大学—知行大课堂",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/bd984e3237354db88df645d531424122.jpg"
+                                },
+                                {
+                                    "title": "上海工程技术大学《交通中国》",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/cb3fe2f3f090480aa1560d6e301e1597.jpg"
+                                },
+                                {
+                                    "title": "融入“思政”的《创新思维及案例分析》课程建设",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/95d0c439af2e4827b02d2a570e703c48.jpg"
+                                },
+                                {
+                                    "title": "课程思政案例-机组资源管理",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/33494272923c46129c1a2a5334d82478.jpg"
+                                },
+                                {
+                                    "title": "课程思政—飞行人因工程",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/74004dd8ab384a0eb1c5e53a4c97a8f8.jpg"
+                                },
+                                {
+                                    "title": "课程思政—飞机系统",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/c7d7c7721d72436db80ab6a24c7d891e.jpg"
+                                },
+                                {
+                                    "title": "大学生地铁汁原服务联盟",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/f4540b16d3fb4ebeb603a2880d865727.jpg"
+                                },
+                                {
+                                    "title": "画笔下的红色传承，为文明上海打call",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/22819dee26134edfae1b797dc474eeea.jpg"
+                                },
+                                {
+                                    "title": "毛概课程导论",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/4169098c90744b6d99ffe10f8ab4f295.jpg"
+                                },
+                                {
+                                    "title": "课程思政案例教学",
+                                    "category": "分类分类",
+                                    "link": "",
+                                    "enabled": "TRUE",
+                                    "CoverImgUrl": "https://www.yooc.me/media/group/outside/8b746ce6ff5b4867b3e40986a60a8ac1.jpg"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "research-reports",
+                            "title": "调研报告",
+                            "description": "汇聚学生实践调研成果，记录青年视角下的时代观察与思考。",
+                            "type": "report-list",
+                            "enabled": true,
+                            "items": [
+                                {
+                                    "title": "数字经济赋能乡村振兴的路径研究——以上海周边农村为例",
+                                    "author": "张晨曦、李若涵、王博文",
+                                    "date": "2024-11-15",
+                                    "link": "#",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "新时代高校思政教育数字化转型现状与对策分析",
+                                    "author": "陈思远、刘嘉怡",
+                                    "date": "2024-10-28",
+                                    "link": "#",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "青年群体对人工智能伦理问题的认知调查报告",
+                                    "author": "孙浩然、赵欣悦、吴梦琪",
+                                    "date": "2024-10-10",
+                                    "link": "#",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "城市轨道交通绿色发展与碳中和路径探索",
+                                    "author": "林子杰",
+                                    "date": "2024-09-22",
+                                    "link": "#",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "大学生志愿服务参与意愿及影响因素调查",
+                                    "author": "黄雨桐、周明辉、蒋一诺",
+                                    "date": "2024-09-05",
+                                    "link": "#",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "社交媒体对大学生价值观塑造的影响研究",
+                                    "author": "谢芳芳、程浩宇",
+                                    "date": "2024-08-18",
+                                    "link": "#",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "中华传统文化在数字时代的传承与创新实践调研",
+                                    "author": "宋佳琪、钱旭东、何雅琴",
+                                    "date": "2024-07-30",
+                                    "link": "#",
+                                    "enabled": true
+                                },
+                                {
+                                    "title": "上海高校大学生就业压力与心理健康状况调查报告",
+                                    "author": "丁云飞",
+                                    "date": "2024-07-12",
+                                    "link": "#",
+                                    "enabled": true
+                                }
                             ]
                         },
                         {
@@ -401,35 +874,35 @@
                             "type": "counselor-grid",
                             "enabled": true,
                             "items": [
-                                { 
-                                    "id": "chengzhi", 
-                                    "name": "程智", 
+                                {
+                                    "id": "chengzhi",
+                                    "name": "程智",
                                     "title": "学业发展辅导员",
                                     "description": "专注学业规划、课程答疑、考研升学指导。",
                                     "color": "blue",
                                     "icon": "fa-user-md",
-                                    "enabled": true, 
-                                    "link": "https://ai.yiban.cn/aiuis/login/?scId=118" 
+                                    "enabled": true,
+                                    "link": "https://ai.yiban.cn/aiuis/login/?scId=118"
                                 },
-                                { 
-                                    "id": "chengxue", 
-                                    "name": "程学", 
+                                {
+                                    "id": "chengxue",
+                                    "name": "程学",
                                     "title": "学生事务辅导员",
                                     "description": "负责日常事务办理指引。",
                                     "color": "green",
                                     "icon": "fa-user-nurse",
-                                    "enabled": true, 
-                                    "link": "" 
+                                    "enabled": true,
+                                    "link": ""
                                 },
-                                { 
-                                    "id": "chengsi", 
-                                    "name": "程思", 
+                                {
+                                    "id": "chengsi",
+                                    "name": "程思",
                                     "title": "思想引领辅导员",
                                     "description": "聚焦价值引领、党团建设。",
                                     "color": "red",
                                     "icon": "fa-user-shield",
-                                    "enabled": true, 
-                                    "link": "" 
+                                    "enabled": true,
+                                    "link": ""
                                 }
                             ]
                         },
@@ -516,7 +989,7 @@
 
                     const subSection = document.createElement('div');
                     subSection.className = index === 0 ? 'mb-12' : 'mb-12';
-                    
+
                     const subHeader = document.createElement('h3');
                     subHeader.className = 'text-2xl font-semibold text-gray-700 mb-2 flex items-center';
                     subHeader.innerHTML = `<span class="w-2 h-8 bg-red-500 mr-3 rounded-full"></span>${sub.title}`;
@@ -529,7 +1002,7 @@
 
                     // Content based on type
                     const contentWrapper = document.createElement('div');
-                    
+
                     if (sub.type === 'course-list') {
                         contentWrapper.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ml-0 md:ml-5';
                         sub.items.forEach(item => {
@@ -538,12 +1011,97 @@
                             }
                         });
                     } else if (sub.type === 'video-grid') {
-                        contentWrapper.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 ml-0 md:ml-5';
-                        sub.items.forEach(item => {
-                            if (item.enabled) {
+                        // 视频网格容器（外层包裹，用于放 grid + 加载更多按钮）
+                        const videoSection = document.createElement('div');
+                        videoSection.className = 'ml-0 md:ml-5';
+
+                        contentWrapper.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+
+                        const enabledItems = sub.items.filter(i => i.enabled);
+
+                        // 根据屏幕宽度动态获取当前列数
+                        function getCurrentCols() {
+                            const w = window.innerWidth;
+                            if (w >= 1280) return 4;  // xl: 4列
+                            if (w >= 1024) return 3;  // lg: 3列
+                            if (w >= 640) return 2;   // sm: 2列
+                            return 1;                  // mobile: 1列
+                        }
+
+                        const ROWS_PER_LOAD = 2;
+                        let shownCount = 0;
+                        // 首次按当前屏幕宽度渲染
+                        function renderInitial() {
+                            const cols = getCurrentCols();
+                            shownCount = Math.min(ROWS_PER_LOAD * cols, enabledItems.length);
+                            // 清空已有卡片并重新渲染
+                            contentWrapper.innerHTML = '';
+                            enabledItems.slice(0, shownCount).forEach(item => {
                                 contentWrapper.appendChild(createVideoCard(item));
-                            }
+                            });
+                        }
+                        renderInitial();
+
+                        videoSection.appendChild(contentWrapper);
+
+                        // 如果有更多项目，加「加载更多」按钮
+                        if (enabledItems.length > shownCount) {
+                            const loadMoreWrapper = document.createElement('div');
+                            loadMoreWrapper.className = 'mt-5 text-center';
+
+                            const loadMoreBtn = document.createElement('button');
+                            const remaining = enabledItems.length - shownCount;
+                            loadMoreBtn.className = 'inline-flex items-center gap-2 px-6 py-2.5 bg-white border border-red-300 text-primary rounded-full text-sm font-semibold hover:bg-red-50 hover:border-red-500 transition-all duration-200 shadow-sm';
+                            loadMoreBtn.innerHTML = `<i class="fa-solid fa-chevron-down text-xs"></i> 加载更多（还有 <span class="remaining-count">${remaining}</span> 个）`;
+
+                            loadMoreBtn.addEventListener('click', () => {
+                                const cols = getCurrentCols();
+                                const nextBatch = enabledItems.slice(shownCount, shownCount + ROWS_PER_LOAD * cols);
+                                nextBatch.forEach(item => {
+                                    contentWrapper.appendChild(createVideoCard(item));
+                                });
+                                shownCount += nextBatch.length;
+                                const left = enabledItems.length - shownCount;
+                                if (left <= 0) {
+                                    loadMoreWrapper.remove();
+                                } else {
+                                    loadMoreBtn.querySelector('.remaining-count').textContent = left;
+                                }
+                            });
+
+                            loadMoreWrapper.appendChild(loadMoreBtn);
+                            videoSection.appendChild(loadMoreWrapper);
+                        }
+
+                        // 窗口大小变化时重新渲染（重置展示数量）
+                        let resizeTimer;
+                        window.addEventListener('resize', () => {
+                            clearTimeout(resizeTimer);
+                            resizeTimer = setTimeout(() => {
+                                const newCols = getCurrentCols();
+                                const newShown = Math.min(ROWS_PER_LOAD * newCols, enabledItems.length);
+                                // 只在展示数量需要变化时重新渲染
+                                if (newShown !== shownCount) {
+                                    renderInitial();
+                                    // 更新或恢复加载更多按钮状态
+                                    if (enabledItems.length > newShown) {
+                                        if (!videoSection.contains(loadMoreWrapper)) {
+                                            videoSection.appendChild(loadMoreWrapper);
+                                        }
+                                        const left = enabledItems.length - newShown;
+                                        loadMoreBtn.querySelector('.remaining-count').textContent = left;
+                                    } else {
+                                        if (videoSection.contains(loadMoreWrapper)) {
+                                            loadMoreWrapper.remove();
+                                        }
+                                    }
+                                }
+                            }, 200);
                         });
+
+                        subSection.appendChild(videoSection);
+                        section.appendChild(subSection);
+                        return; // forEach 中用 return 替代 continue，跳过后面的通用 appendChild
                     } else if (sub.type === 'module-grid') {
                         contentWrapper.className = 'grid grid-cols-1 md:grid-cols-3 gap-6 ml-0 md:ml-5';
                         const activeItems = sub.items.filter(i => i.enabled);
@@ -567,6 +1125,16 @@
                     } else if (sub.type === 'custom-card') {
                         contentWrapper.className = 'ml-0 md:ml-5';
                         contentWrapper.appendChild(createPlaceholderCard(sub.title));
+                    } else if (sub.type === 'report-list') {
+                        contentWrapper.className = 'ml-0 md:ml-5 space-y-3';
+                        const activeItems = sub.items.filter(i => i.enabled);
+                        if (activeItems.length > 0) {
+                            activeItems.forEach((item, idx) => {
+                                contentWrapper.appendChild(createReportItem(item, idx));
+                            });
+                        } else {
+                            contentWrapper.appendChild(createEmptyState('暂无调研报告'));
+                        }
                     }
 
                     subSection.appendChild(contentWrapper);
@@ -582,23 +1150,23 @@
         function createCourseCard(item) {
             const card = document.createElement('div');
             card.className = 'course-card bg-white rounded-lg shadow border border-gray-100 overflow-hidden flex flex-col h-full';
-            
+
             // Using a colored div instead of an image since no image source provided
             const visual = document.createElement('div');
             visual.className = 'h-40 bg-gradient-to-br from-red-100 to-red-50 flex items-center justify-center text-primary';
             visual.innerHTML = '<i class="fa-solid fa-book text-4xl opacity-50"></i>';
-            
+
             const body = document.createElement('div');
             body.className = 'p-6 flex-grow flex flex-col';
-            
+
             const title = document.createElement('h4');
             title.className = 'text-lg font-bold text-gray-800 mb-2 line-clamp-2';
             title.innerText = item.title;
-            
+
             const desc = document.createElement('p');
             desc.className = 'text-gray-600 text-sm mb-4 line-clamp-3 flex-grow';
             desc.innerText = item.description;
-            
+
             const action = document.createElement('div');
             action.className = 'mt-auto pt-4 border-t border-gray-100';
             const link = document.createElement('a');
@@ -606,38 +1174,100 @@
             link.target = '_blank';
             link.className = 'inline-flex items-center text-primary font-semibold hover:text-red-800 transition';
             link.innerHTML = '开始学习 <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>';
-            
+
             action.appendChild(link);
             body.appendChild(title);
             body.appendChild(desc);
             body.appendChild(action);
-            
+
             card.appendChild(visual);
             card.appendChild(body);
             return card;
         }
 
+        // 视频封面主题色池（红色系为主，多样化视觉）
+        const videoCoverThemes = [
+            { from: 'from-red-700', to: 'to-red-400', icon: 'fa-flag' },
+            { from: 'from-red-800', to: 'to-orange-500', icon: 'fa-fire' },
+            { from: 'from-rose-700', to: 'to-pink-400', icon: 'fa-heart' },
+            { from: 'from-red-600', to: 'to-yellow-500', icon: 'fa-star' },
+            { from: 'from-red-900', to: 'to-red-600', icon: 'fa-landmark' },
+            { from: 'from-orange-600', to: 'to-red-500', icon: 'fa-seedling' },
+            { from: 'from-red-700', to: 'to-rose-500', icon: 'fa-hands-holding' },
+            { from: 'from-red-600', to: 'to-red-300', icon: 'fa-dove' },
+            { from: 'from-amber-600', to: 'to-red-600', icon: 'fa-sun' },
+            { from: 'from-red-800', to: 'to-rose-400', icon: 'fa-graduation-cap' },
+        ];
+
+        function getVideoCoverTheme(title) {
+            // 根据标题字符生成稳定的主题索引
+            let hash = 0;
+            for (let i = 0; i < title.length; i++) {
+                hash = (hash * 31 + title.charCodeAt(i)) & 0xffff;
+            }
+            return videoCoverThemes[hash % videoCoverThemes.length];
+        }
+
         function createVideoCard(item) {
             const card = document.createElement('a');
-            card.href = item.link;
-            card.target = '_blank';
-            card.className = 'course-card block bg-white rounded-lg shadow border border-gray-100 p-4 hover:border-red-300 transition group';
-            
-            const iconContainer = document.createElement('div');
-            iconContainer.className = 'w-10 h-10 rounded-full bg-red-50 text-primary flex items-center justify-center mb-3 group-hover:bg-primary group-hover:text-white transition';
-            iconContainer.innerHTML = '<i class="fa-solid fa-play"></i>';
-            
+            card.href = item.link || '#';
+            if (item.link) card.target = '_blank';
+            card.className = 'course-card block bg-white rounded-xl shadow border border-gray-100 overflow-hidden hover:border-red-300 hover:shadow-md transition group';
+
+            const theme = getVideoCoverTheme(item.title);
+
+            // 封面图区域：有 CoverImgUrl 则展示真实图片，否则使用默认渐变占位
+            const cover = document.createElement('div');
+            cover.className = 'relative h-32 overflow-hidden';
+
+            if (item.CoverImgUrl) {
+                // 真实封面图：图片铺满 + 半透明遮罩 + 居中播放按钮
+                cover.innerHTML = `
+                    <img src="${item.CoverImgUrl}" alt="${item.title}"
+                         class="absolute inset-0 w-full h-full object-cover"
+                         onerror="this.parentElement.classList.add('img-fallback')">
+                    <div class="absolute inset-0 bg-black bg-opacity-25"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-white bg-opacity-20 border-2 border-white border-opacity-60 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-play text-white text-lg ml-0.5"></i>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // 默认渐变占位
+                cover.classList.add(`bg-gradient-to-br`, theme.from, theme.to, 'flex', 'items-center', 'justify-center');
+                cover.innerHTML = `
+                    <i class="fa-solid ${theme.icon} text-white text-4xl opacity-20 absolute right-3 bottom-2"></i>
+                    <div class="w-12 h-12 rounded-full bg-white bg-opacity-20 border-2 border-white border-opacity-60 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 z-10">
+                        <i class="fa-solid fa-play text-white text-lg ml-0.5"></i>
+                    </div>
+                `;
+            }
+
+            // 信息区域
+            const body = document.createElement('div');
+            body.className = 'p-3';
+
             const title = document.createElement('h4');
-            title.className = 'text-sm font-bold text-gray-800 mb-1 line-clamp-2 leading-tight';
+            title.className = 'text-sm font-bold text-gray-800 mb-2 line-clamp-2 leading-snug';
             title.innerText = item.title;
-            
+
+            const footer = document.createElement('div');
+            footer.className = 'flex items-center justify-between';
+
             const category = document.createElement('span');
-            category.className = 'text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded';
-            category.innerText = item.category;
-            
-            card.appendChild(iconContainer);
-            card.appendChild(title);
-            card.appendChild(category);
+            category.className = 'text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded line-clamp-1 max-w-full';
+            // 缩短课程名显示
+            const catShort = item.category.length > 10 ? item.category.substring(0, 10) + '…' : item.category;
+            category.innerText = catShort;
+            category.title = item.category;
+
+            footer.appendChild(category);
+            body.appendChild(title);
+            body.appendChild(footer);
+
+            card.appendChild(cover);
+            card.appendChild(body);
             return card;
         }
 
@@ -646,15 +1276,15 @@
             card.href = item.link;
             card.target = '_blank';
             card.className = 'course-card block bg-white rounded-lg shadow border border-gray-100 p-6 text-center hover:border-red-300 transition';
-            
+
             const icon = document.createElement('div');
             icon.className = 'text-4xl text-primary mb-4';
             icon.innerHTML = '<i class="fa-solid fa-robot"></i>';
-            
+
             const name = document.createElement('h4');
             name.className = 'text-lg font-bold text-gray-800';
             name.innerText = item.name;
-            
+
             card.appendChild(icon);
             card.appendChild(name);
             return card;
@@ -663,7 +1293,7 @@
         function createCounselorCard(item) {
             const card = document.createElement('div');
             card.className = 'bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 relative group flex flex-col';
-            
+
             // 颜色配置
             const colorMap = {
                 blue: { from: 'from-blue-400', to: 'to-indigo-600', text: 'text-blue-600', bg: 'bg-blue-50', hover: 'hover:bg-blue-600' },
@@ -671,7 +1301,7 @@
                 red: { from: 'from-red-400', to: 'to-orange-500', text: 'text-red-500', bg: 'bg-red-50', hover: 'hover:bg-red-500' }
             };
             const colors = colorMap[item.color] || colorMap.blue;
-            
+
             card.innerHTML = `
                 <div class="h-48 bg-gradient-to-br ${colors.from} ${colors.to} relative overflow-hidden flex-shrink-0">
                     <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-4 text-center">
@@ -689,7 +1319,7 @@
                     </button>
                 </div>
             `;
-            
+
             // 绑定点击事件
             const btn = card.querySelector('.counselor-btn');
             btn.addEventListener('click', () => {
@@ -699,8 +1329,61 @@
                     showToast('链接配置中，敬请期待', 'info');
                 }
             });
-            
+
             return card;
+        }
+
+        function createReportItem(item, idx) {
+            const row = document.createElement('a');
+            row.href = item.link || '#';
+            if (item.link && item.link !== '#') row.target = '_blank';
+            row.className = 'flex items-center gap-4 bg-white rounded-xl border border-gray-100 px-5 py-4 shadow-sm hover:border-red-300 hover:shadow-md transition-all duration-200 group cursor-pointer';
+
+            // PDF 图标
+            const iconWrap = document.createElement('div');
+            iconWrap.className = 'flex-shrink-0 w-11 h-11 bg-red-50 rounded-lg flex items-center justify-center group-hover:bg-red-100 transition-colors duration-200';
+            iconWrap.innerHTML = '<i class="fa-regular fa-file-pdf text-primary text-2xl"></i>';
+
+            // 序号徽章
+            const badge = document.createElement('div');
+            badge.className = 'flex-shrink-0 w-6 h-6 rounded-full bg-gray-100 text-gray-400 text-xs font-bold flex items-center justify-center group-hover:bg-red-100 group-hover:text-primary transition-colors duration-200';
+            badge.textContent = String(idx + 1).padStart(2, '0');
+
+            // 主体信息
+            const info = document.createElement('div');
+            info.className = 'flex-grow min-w-0';
+
+            const title = document.createElement('p');
+            title.className = 'text-sm font-semibold text-gray-800 leading-snug line-clamp-1 group-hover:text-primary transition-colors duration-200 mb-1.5';
+            title.innerText = item.title;
+            title.title = item.title;
+
+            const meta = document.createElement('div');
+            meta.className = 'flex flex-wrap items-center gap-x-4 gap-y-1';
+
+            const authorSpan = document.createElement('span');
+            authorSpan.className = 'flex items-center gap-1 text-xs text-gray-500';
+            authorSpan.innerHTML = `<i class="fa-regular fa-user text-gray-400"></i> ${item.author || '佚名'}`;
+
+            const dateSpan = document.createElement('span');
+            dateSpan.className = 'flex items-center gap-1 text-xs text-gray-400';
+            dateSpan.innerHTML = `<i class="fa-regular fa-calendar text-gray-300"></i> ${item.date || ''}`;
+
+            meta.appendChild(authorSpan);
+            meta.appendChild(dateSpan);
+            info.appendChild(title);
+            info.appendChild(meta);
+
+            // 右侧下载/查看箭头
+            const arrow = document.createElement('div');
+            arrow.className = 'flex-shrink-0 text-gray-300 group-hover:text-primary transition-colors duration-200';
+            arrow.innerHTML = '<i class="fa-solid fa-arrow-right text-sm"></i>';
+
+            row.appendChild(badge);
+            row.appendChild(iconWrap);
+            row.appendChild(info);
+            row.appendChild(arrow);
+            return row;
         }
 
         function createPlaceholderCard(title) {
@@ -809,14 +1492,14 @@
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            
+
             const colors = type === 'error' ? 'bg-red-600' : 'bg-gray-800';
-            
+
             toast.className = `${colors} text-white px-6 py-3 rounded shadow-lg transform transition-all duration-300 translate-y-10 opacity-0 flex items-center`;
             toast.innerHTML = `<i class="fa-solid fa-circle-info mr-2"></i> ${message}`;
-            
+
             container.appendChild(toast);
-            
+
             // Trigger animation
             requestAnimationFrame(() => {
                 toast.classList.remove('translate-y-10', 'opacity-0');
@@ -830,4 +1513,5 @@
 
     </script>
 </body>
+
 </html>
