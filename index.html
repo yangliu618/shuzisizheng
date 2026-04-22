@@ -856,7 +856,10 @@
                             "type": "custom-card",
                             "enabled": true,
                             "config": {
-                                "placeholder": true
+                                "placeholder": false,
+                                "imageUrl": "https://ai.yiban.cn/upload/0/110409262250424187.png",
+                                "link": "https://ai.yiban.cn/aiuis/go/login/?scId=35298&redirect=https://ai.yiban.cn/app/square",
+                                "linkTarget": "_blank"
                             }
                         }
                     ]
@@ -913,7 +916,10 @@
                             "type": "custom-card",
                             "enabled": true,
                             "config": {
-                                "placeholder": true
+                                "placeholder": false,
+                                "imageUrl": "https://ai.yiban.cn/upload/0/110446262250360162.png",
+                                "link": "https://ai.yiban.cn/aiuis/go/login/?scId=35298&index=1",
+                                "linkTarget": "_blank"
                             }
                         }
                     ]
@@ -1124,7 +1130,7 @@
                         }
                     } else if (sub.type === 'custom-card') {
                         contentWrapper.className = 'ml-0 md:ml-5';
-                        contentWrapper.appendChild(createPlaceholderCard(sub.title));
+                        contentWrapper.appendChild(createPlaceholderCard(sub.title, sub.config));
                     } else if (sub.type === 'report-list') {
                         contentWrapper.className = 'ml-0 md:ml-5 space-y-3';
                         const activeItems = sub.items.filter(i => i.enabled);
@@ -1386,7 +1392,49 @@
             return row;
         }
 
-        function createPlaceholderCard(title) {
+        function createPlaceholderCard(title, config) {
+            // 有图片时展示图片卡，点击跳链接
+            if (config && config.imageUrl) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'ml-0 md:ml-0';
+
+                const card = document.createElement('a');
+                card.href = config.link || '#';
+                card.target = config.linkTarget || '_blank';
+                card.className = 'block rounded-2xl overflow-hidden shadow-md border border-gray-100 cursor-pointer group relative';
+                card.style.cssText = 'transition: box-shadow 0.3s, transform 0.3s;';
+                card.onmouseenter = () => { card.style.boxShadow = '0 12px 32px -4px rgba(185,28,28,0.18)'; card.style.transform = 'translateY(-3px)'; };
+                card.onmouseleave = () => { card.style.boxShadow = ''; card.style.transform = ''; };
+
+                const img = document.createElement('img');
+                img.src = config.imageUrl;
+                img.alt = title;
+                img.className = 'w-full h-auto block';
+                img.style.cssText = 'max-width:100%; display:block;';
+
+                // 图片加载失败时降级为占位卡
+                img.onerror = () => {
+                    card.innerHTML = `
+                        <div class="bg-gray-100 rounded-2xl p-8 text-center border-2 border-dashed border-gray-300">
+                            <i class="fa-solid fa-image text-4xl text-gray-400 mb-4"></i>
+                            <h4 class="text-xl font-bold text-gray-600 mb-2">${title}</h4>
+                            <p class="text-gray-500">图片加载失败，点击前往</p>
+                        </div>
+                    `;
+                };
+
+                // 右下角悬浮跳转提示角标
+                const badge = document.createElement('div');
+                badge.className = 'absolute bottom-4 right-4 bg-primary text-white text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-lg';
+                badge.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> 点击前往';
+
+                card.appendChild(img);
+                card.appendChild(badge);
+                wrapper.appendChild(card);
+                return wrapper;
+            }
+
+            // 无图片时展示默认占位卡
             const card = document.createElement('div');
             card.className = 'bg-gray-100 rounded-lg p-8 text-center border-2 border-dashed border-gray-300';
             card.innerHTML = `
